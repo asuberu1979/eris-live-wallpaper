@@ -11,7 +11,7 @@ note記事「彼女は持ち主に馴染む。AIキャラのライブ壁紙、�
 ## 使い方の要点
 
 - Android Studio のプロジェクトに上記ファイルを組み込みます（パッケージ名は自分のプロジェクトに合わせてください）。
-- キャラクターや背景の画像は、端末の `Pictures/ErisWallpaper/` フォルダから読み込みます。無ければ内蔵リソースにフォールバックします。
+- キャラクターや背景の画像は、端末の `Pictures/MyWallpaper/` フォルダから読み込みます。無ければ内蔵リソースにフォールバックします。
 - 素材画像のファイル名：`background_morning.png` / `background_day.png` / `background_evening.png` / `background_night.png` / `desk.png` / `chibi_seated.png` / `chibi_seated_blink.png` / `chibi_seated_smile.png` / `chibi_seated_smirk.png` / `chibi_seated_yawn.png` / `chibi_seated_grab.png` / `chibi_seated_grab_r.png` / `chibi_seated_grab_up.png` / `chibi_stand.png`
 - 素材は 1600×1600 に統一するのが重要です（サイズが不揃いだと見切れの原因になります）。
 

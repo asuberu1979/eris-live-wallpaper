@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 外部ストレージ（Pictures/ErisWallpaper）から画像を読み込むための権限 -->
+    <!-- 外部ストレージ（Pictures/MyWallpaper）から画像を読み込むための権限 -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />

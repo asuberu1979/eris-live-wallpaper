@@ -41,7 +41,7 @@ import kotlin.random.Random
  *
  * v4: ニュースキャスター式デスクモード（座り／瞬き／微笑み／机につかまる）と、
  * 重力モード（傾けで滑り落ち、天井や壁にも立つ）を追加。
- * 座り素材（seated*.png / desk.png）が Pictures/ErisWallpaper/ に無い場合は
+ * 座り素材（seated*.png / desk.png）が Pictures/MyWallpaper/ に無い場合は
  * v3.3 の通常モード（classic）でそのまま動く。
  *
  * 位置づけ: 「ホーム画面に住んで、そのまま話せるエリス」への第一歩であり、
@@ -50,7 +50,7 @@ import kotlin.random.Random
  *
  * v1 / v2 から変えていないもの（互換性）:
  *  - パッケージ名 / クラス名 / Manifest / build.gradle / wallpaper.xml は無変更
- *  - アセットは Pictures/ErisWallpaper/ から読み込み、無ければ res/drawable にフォールバック
+ *  - アセットは Pictures/MyWallpaper/ から読み込み、無ければ res/drawable にフォールバック
  *  - 背景パララックス 3f / キャラパララックス 35f（任意 mid.png で中間層 15f）
  *  - タップ押し込み 0.75倍、長押し時間で解放の跳ね 1.25 / 1.45 / 1.6倍（3段階）
  *  - バネの減衰振動、充電接続でシアンフラッシュ＋波紋リング＋1.4倍
@@ -249,7 +249,7 @@ class ParallaxWallpaperService : WallpaperService() {
             registerPowerReceiver()
         }
 
-        // --- 外部ストレージ（Pictures/ErisWallpaper/）または res/drawable から画像を読み込む ---
+        // --- 外部ストレージ（Pictures/MyWallpaper/）または res/drawable から画像を読み込む ---
         private fun loadBitmapFromStorageOrResource(filename: String, defaultResId: Int): Bitmap? {
             loadBitmapFromStorageOnly(filename)?.let { return it }
             return BitmapFactory.decodeResource(resources, defaultResId)
@@ -258,7 +258,7 @@ class ParallaxWallpaperService : WallpaperService() {
         // --- 外部ストレージだけから読み込む（任意アセット用。無ければ null） ---
         private fun loadBitmapFromStorageOnly(filename: String): Bitmap? {
             val picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
-            val targetFolder = File(picturesDir, "ErisWallpaper")
+            val targetFolder = File(picturesDir, "MyWallpaper")
             val imageFile = File(targetFolder, filename)
             if (imageFile.exists() && imageFile.isFile) {
                 return decodeSampled(imageFile)
@@ -297,7 +297,7 @@ class ParallaxWallpaperService : WallpaperService() {
         private fun assetsSignature(): String {
             val dir = File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-                "ErisWallpaper"
+                "MyWallpaper"
             )
             if (!dir.exists()) return "none"
             val sb = StringBuilder()
